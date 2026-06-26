@@ -1,0 +1,39 @@
+.container {
+  position: relative;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.text {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 var(--space-lg);
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.just {
+  color: var(--neon-just);
+  text-shadow: 0 0 16px var(--neon-just), 0 0 32px var(--neon-just-dim);
+}
+
+.early {
+  color: var(--neon-early);
+  text-shadow: 0 0 16px var(--neon-early), 0 0 32px var(--neon-early-dim);
+}
+
+.late {
+  color: var(--neon-late);
+  text-shadow: 0 0 16px var(--neon-late), 0 0 32px var(--neon-late-dim);
+}
+
+.miss {
+  color: var(--neon-miss);
+  text-shadow: none;
+}

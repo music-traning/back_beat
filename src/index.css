@@ -1,0 +1,381 @@
+/* ============================================================
+   BackBeat Trainer — Global Design System
+   Dark neon musician aesthetic
+   ============================================================ */
+
+/* ── Google Fonts are loaded in index.html ── */
+
+/* ── CSS Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* Master theming — overridden per master */
+  --master-color: #00BFFF;
+  --master-color-dim: rgba(0, 191, 255, 0.3);
+  --master-glow: 0 0 20px var(--master-color), 0 0 40px var(--master-color-dim);
+  --master-glow-sm: 0 0 10px var(--master-color), 0 0 20px var(--master-color-dim);
+  --master-bg: #000810;
+
+  /* Judgment colors */
+  --neon-early: #FFD700;
+  --neon-early-dim: rgba(255, 215, 0, 0.3);
+  --neon-just: #00FF88;
+  --neon-just-dim: rgba(0, 255, 136, 0.3);
+  --neon-late: #4488FF;
+  --neon-late-dim: rgba(68, 136, 255, 0.3);
+  --neon-miss: #555566;
+  --neon-miss-dim: rgba(85, 85, 102, 0.3);
+
+  /* Background palette */
+  --bg-primary: #050508;
+  --bg-surface: #0a0a0f;
+  --bg-elevated: #10101a;
+  --bg-glass: rgba(10, 10, 20, 0.8);
+  --bg-glass-light: rgba(20, 20, 35, 0.6);
+
+  /* Text */
+  --text-primary: #e8e8f0;
+  --text-secondary: #8888aa;
+  --text-dim: #444466;
+  --text-accent: var(--master-color);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-dim: rgba(255, 255, 255, 0.12);
+  --border-accent: var(--master-color);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-display: 'Orbitron', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Noto Sans JP', system-ui, sans-serif;
+  --font-mono: 'Courier New', Consolas, monospace;
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+  --z-help: 1000;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ── Base Styles ── */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography ── */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--master-color);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, select {
+  font-family: var(--font-body);
+}
+
+/* ── Neon Text ── */
+.neon-text {
+  color: var(--master-color);
+  text-shadow: var(--master-glow);
+  font-family: var(--font-display);
+}
+
+.neon-text-just {
+  color: var(--neon-just);
+  text-shadow: 0 0 12px var(--neon-just), 0 0 24px var(--neon-just-dim);
+}
+
+.neon-text-early {
+  color: var(--neon-early);
+  text-shadow: 0 0 12px var(--neon-early), 0 0 24px var(--neon-early-dim);
+}
+
+.neon-text-late {
+  color: var(--neon-late);
+  text-shadow: 0 0 12px var(--neon-late), 0 0 24px var(--neon-late-dim);
+}
+
+.neon-text-miss {
+  color: var(--neon-miss);
+  text-shadow: none;
+}
+
+/* ── Glow Utility Classes ── */
+.glow-master {
+  box-shadow: var(--master-glow);
+}
+
+.glow-just {
+  box-shadow: 0 0 16px var(--neon-just), 0 0 32px var(--neon-just-dim);
+}
+
+.glow-early {
+  box-shadow: 0 0 16px var(--neon-early), 0 0 32px var(--neon-early-dim);
+}
+
+.glow-late {
+  box-shadow: 0 0 16px var(--neon-late), 0 0 32px var(--neon-late-dim);
+}
+
+/* ── Keyframe Animations ── */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--master-color), 0 0 20px var(--master-color-dim);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 0 0 25px var(--master-color), 0 0 50px var(--master-color-dim), 0 0 80px var(--master-color-dim);
+    opacity: 0.85;
+  }
+}
+
+@keyframes beat-flash {
+  0% { opacity: 1; transform: scale(1); }
+  15% { opacity: 0.6; transform: scale(0.95); }
+  30% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes neon-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.4; }
+  97% { opacity: 1; }
+  98% { opacity: 0.2; }
+  99% { opacity: 0.9; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes count-in-flash {
+  0% { opacity: 0; transform: scale(0.6); }
+  20% { opacity: 1; transform: scale(1.2); }
+  60% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.3; transform: scale(0.9); }
+}
+
+@keyframes hit-marker-fade {
+  0% { opacity: 1; r: 8; }
+  100% { opacity: 0; r: 4; }
+}
+
+@keyframes rotate-beat {
+  from { transform: rotate(var(--start-angle, 0deg)); }
+  to { transform: rotate(calc(var(--start-angle, 0deg) + 360deg)); }
+}
+
+@keyframes glow-ring {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--master-color)); }
+  50% { filter: drop-shadow(0 0 16px var(--master-color)) drop-shadow(0 0 32px var(--master-color-dim)); }
+}
+
+@keyframes foot-bounce {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-10px) scale(1.15); }
+  60% { transform: translateY(4px) scale(0.95); }
+  80% { transform: translateY(-2px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* ── Page Transitions ── */
+.page-enter {
+  animation: slide-up 0.35s ease forwards;
+}
+
+.page-fade {
+  animation: fade-in 0.25s ease forwards;
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+/* ── Neon Button Base ── */
+.btn-neon {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--master-color);
+  background: transparent;
+  color: var(--master-color);
+  cursor: pointer;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-neon:hover {
+  background: var(--master-color-dim);
+  box-shadow: var(--master-glow-sm);
+}
+
+.btn-neon.active, .btn-neon:active {
+  background: var(--master-color-dim);
+  box-shadow: var(--master-glow);
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--master-color-dim);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--master-color);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--master-color-dim) var(--bg-surface);
+}
+
+/* ── Range Input Styling ── */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--border-dim);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--master-color);
+  box-shadow: 0 0 8px var(--master-color);
+  border: 2px solid var(--bg-primary);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: var(--master-glow-sm);
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--master-color);
+  box-shadow: 0 0 8px var(--master-color);
+  border: 2px solid var(--bg-primary);
+  cursor: pointer;
+}
+
+/* ── Responsive helpers ── */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+}

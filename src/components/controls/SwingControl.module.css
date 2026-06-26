@@ -1,0 +1,72 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.valueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--master-color);
+  text-shadow: var(--master-glow-sm);
+  min-width: 60px;
+  text-align: right;
+}
+
+.slider {
+  flex: 1;
+}
+
+.markers {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.markerLabel {
+  font-size: 0.58rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  font-family: var(--font-display);
+}
+
+.markerLabelActive {
+  color: var(--master-color);
+}
+
+.waveIndicator {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  margin-top: var(--space-xs);
+}
+
+.waveBar {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--master-color);
+  opacity: 0.6;
+  transition: height 0.15s ease, opacity 0.15s;
+}

@@ -1,0 +1,70 @@
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px var(--master-color-dim));
+  transition: filter var(--transition-base);
+}
+
+.svgPlaying {
+  filter: drop-shadow(0 0 16px var(--master-color-dim));
+  animation: glow-ring 2s ease-in-out infinite;
+}
+
+/* Center text */
+.centerGroup {
+  font-family: var(--font-display);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.beatNumber {
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  fill: var(--master-color);
+  filter: drop-shadow(0 0 8px var(--master-color));
+  transition: filter 0.1s;
+}
+
+.beatNumberFlash {
+  animation: count-in-flash 0.5s ease forwards;
+}
+
+.bpmLabel {
+  font-size: 18px;
+  font-weight: 400;
+  fill: var(--text-secondary);
+  letter-spacing: 0.12em;
+}
+
+/* Hit markers */
+.hitMarker {
+  transition: opacity 0.5s;
+}
+
+/* Just zone arc */
+.justZoneArc {
+  fill: none;
+  opacity: 0.35;
+}
+
+/* Dot (beat position) */
+.beatDot {
+  filter: drop-shadow(0 0 6px #ffffff);
+}
+
+/* Foot markers */
+.footMarker {
+  opacity: 0.6;
+}

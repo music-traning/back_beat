@@ -1,0 +1,55 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.tapBtn {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 2.5px solid var(--master-color);
+  color: var(--master-color);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: 0 0 10px var(--master-color-dim), inset 0 0 10px rgba(0,0,0,0.5);
+  transition: box-shadow var(--transition-fast);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.tapBtn:hover {
+  box-shadow: var(--master-glow), inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.tapBpm {
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tapLabel {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+
+.hint {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}

@@ -1,0 +1,198 @@
+/* AutoCalibration — clean readable design */
+.panel {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  max-width: 480px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #1a1a2e;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 0.85rem;
+  color: #555577;
+  line-height: 1.7;
+}
+
+/* Progress */
+.progressSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.progressLabel {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #555577;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+}
+
+.progressTrack {
+  height: 6px;
+  background: #e0e0ec;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #5566cc;
+  border-radius: var(--radius-full);
+  transition: width 0.4s ease;
+}
+
+/* Status */
+.statusMsg {
+  font-size: 0.88rem;
+  color: #555577;
+  text-align: center;
+  font-style: italic;
+  min-height: 24px;
+}
+
+.statusSuccess {
+  color: #228844;
+  font-weight: 600;
+}
+
+.statusError {
+  color: #cc3344;
+}
+
+/* Result */
+.resultBox {
+  text-align: center;
+  padding: var(--space-md);
+  background: #f0f4ff;
+  border: 1px solid #c0c8ee;
+  border-radius: var(--radius-md);
+}
+
+.resultLabel {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: #888899;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.resultValue {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #2244aa;
+}
+
+/* Buttons */
+.buttonRow {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.startBtn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 12px 32px;
+  border-radius: var(--radius-sm);
+  background: #2244aa;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.startBtn:hover {
+  background: #3355cc;
+}
+
+.startBtn:disabled {
+  background: #ccccdd;
+  cursor: not-allowed;
+}
+
+.applyBtn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 12px 32px;
+  border-radius: var(--radius-sm);
+  background: #228844;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.applyBtn:hover {
+  background: #33aa55;
+}
+
+.cancelBtn {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  background: #f0f0f8;
+  border: 1.5px solid #d0d0e0;
+  color: #555577;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+}
+
+.cancelBtn:hover {
+  background: #e0e0ee;
+}
+
+/* Attempt dots */
+.attemptDots {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.attemptDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e0e0ec;
+  border: 2px solid #c0c0d8;
+  transition: all 0.3s;
+}
+
+.attemptDotDone {
+  background: #2244aa;
+  border-color: #2244aa;
+}
+
+.attemptDotActive {
+  background: transparent;
+  border-color: #2244aa;
+  animation: pulse-glow 1s ease-in-out infinite;
+}

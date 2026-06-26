@@ -1,0 +1,206 @@
+.card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--card-color-dim, transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Top accent bar */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-color, var(--master-color));
+  opacity: 0.6;
+  transition: opacity var(--transition-base);
+}
+
+.cardSelected {
+  border-color: var(--card-color, var(--master-color));
+}
+
+.cardSelected::after {
+  opacity: 1;
+}
+
+.cardUnavailable {
+  cursor: default;
+}
+
+/* Dim overlay for unavailable */
+.unavailableOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 8, 0.6);
+  border-radius: inherit;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: var(--space-sm);
+  pointer-events: none;
+}
+
+.comingSoonBadge {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* Card header */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.colorDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.masterId {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Master name */
+.masterName {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.masterSubtitle {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 2px;
+}
+
+/* Philosophy */
+.philosophy {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.5;
+  border-left: 2px solid var(--card-color, var(--master-color));
+  padding-left: var(--space-sm);
+  opacity: 0.75;
+}
+
+/* Difficulty dots */
+.difficulty {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: auto;
+}
+
+.diffLabel {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-right: 4px;
+}
+
+.diffDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-dim);
+  transition: background var(--transition-base);
+}
+
+.diffDotFilled {
+  background: var(--card-color, var(--master-color));
+}
+
+/* Just window bar */
+.justWindow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--space-xs);
+}
+
+.justWindowLabel {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.justWindowTrack {
+  position: relative;
+  height: 4px;
+  background: var(--border-dim);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.justWindowFill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--card-color, var(--master-color));
+  border-radius: var(--radius-full);
+  opacity: 0.7;
+}
+
+.justWindowText {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  text-align: right;
+  font-family: var(--font-display);
+}
+
+/* Selected glow ring */
+.selectedRing {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+}

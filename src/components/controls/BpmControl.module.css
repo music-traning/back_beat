@@ -1,0 +1,89 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  min-width: 160px;
+}
+
+.bpmDisplay {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--master-color);
+  text-shadow: var(--master-glow-sm);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  line-height: 1;
+  transition: text-shadow var(--transition-fast);
+  border: none;
+  background: transparent;
+  text-align: center;
+  width: 100%;
+}
+
+.bpmDisplay:hover {
+  text-shadow: var(--master-glow);
+}
+
+.bpmInput {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--master-color);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--master-color);
+  text-align: center;
+  width: 140px;
+  outline: none;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.bpmLabel {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-top: -4px;
+}
+
+.slider {
+  width: 100%;
+  margin: var(--space-xs) 0;
+}
+
+.btnRow {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.stepBtn {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-dim);
+  color: var(--master-color);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  letter-spacing: 0.05em;
+}
+
+.stepBtn:hover {
+  background: var(--master-color-dim);
+  border-color: var(--master-color);
+  box-shadow: var(--master-glow-sm);
+}
+
+.stepBtn:active {
+  transform: scale(0.96);
+}
