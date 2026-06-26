@@ -5,6 +5,22 @@
 
 import type { MasterId } from './types';
 
+// ── Custom Errors for UI Handling ───────────────────────────
+
+export class MicPermissionError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MicPermissionError';
+  }
+}
+
+export class MicNotFoundError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'MicNotFoundError';
+  }
+}
+
 // ── Per-master click characteristics ─────────────────────────
 
 interface ClickProfile {
@@ -26,11 +42,9 @@ interface AccentClickProfile extends ClickProfile {
 }
 
 const MASTER_CLICK_PROFILES: Record<MasterId, AccentClickProfile> = {
-  // Default profiles — most masters use a crisp mid-frequency click
   A: { frequency: 800, duration: 0.050, gain: 0.7, accentFrequency: 1200, accentDuration: 0.080, accentGain: 0.9 },
   B: { frequency: 800, duration: 0.050, gain: 0.7, accentFrequency: 1200, accentDuration: 0.080, accentGain: 0.9 },
   C: { frequency: 800, duration: 0.050, gain: 0.7, accentFrequency: 1200, accentDuration: 0.080, accentGain: 0.9 },
-  // Master D — "Void" — very soft, low-pitched
   D: { frequency: 600, duration: 0.030, gain: 0.3, accentFrequency: 700,  accentDuration: 0.040, accentGain: 0.35 },
   E: { frequency: 800, duration: 0.050, gain: 0.7, accentFrequency: 1200, accentDuration: 0.080, accentGain: 0.9 },
   F: { frequency: 900, duration: 0.055, gain: 0.75, accentFrequency: 1300, accentDuration: 0.085, accentGain: 0.9 },
@@ -49,39 +63,24 @@ class AudioEngine {
 
   // ── Lifecycle ─────────────────────────────────────────────
 
-  /**
-   * Creates the AudioContext on first call (must be triggered by a user
-   * gesture on browsers that require it).  Safe to call multiple times.
-   */
   async init(): Promise<void> {
     if (this.context) return;
 
     this.context = new AudioContext({
-      // Request a low-latency configuration where supported
       latencyHint: 'interactive',
     });
 
-    // Some browsers start the context in 'suspended' state even without an
-    // autoplay policy issue — resume immediately.
     if (this.context.state === 'suspended') {
       await this.context.resume();
     }
   }
 
-  /**
-   * Resume a suspended AudioContext.  Call this inside user-interaction
-   * handlers (e.g., button clicks) on mobile browsers.
-   */
   async resume(): Promise<void> {
     if (this.context && this.context.state === 'suspended') {
       await this.context.resume();
     }
   }
 
-  /**
-   * Returns the AudioContext.
-   * @throws {Error} if `init()` has not been called yet.
-   */
   getContext(): AudioContext {
     if (!this.context) {
       throw new Error('AudioEngine: AudioContext is not initialised. Call init() first.');
@@ -89,24 +88,12 @@ class AudioEngine {
     return this.context;
   }
 
-  /**
-   * Safe accessor for AudioContext.currentTime.
-   * Returns 0 before the engine is initialised.
-   */
   getCurrentTime(): number {
     return this.context ? this.context.currentTime : 0;
   }
 
   // ── Click synthesis ───────────────────────────────────────
 
-  /**
-   * Schedule a synthesised click sound at `scheduledTime`.
-   *
-   * @param scheduledTime  AudioContext time (seconds) at which to play.
-   * @param isAccent       `true` for beat-1 accent.
-   * @param masterId       Controls click timbre.
-   * @param volume         Optional master volume multiplier (0–1, default 1).
-   */
   playClick(
     scheduledTime: number,
     isAccent: boolean,
@@ -120,31 +107,25 @@ class AudioEngine {
     const duration   = isAccent ? profile.accentDuration   : profile.duration;
     const peakGain   = (isAccent ? profile.accentGain      : profile.gain) * volume;
 
-    // ── Oscillator ──────────────────────────────────────────
     const osc = ctx.createOscillator();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(frequency, scheduledTime);
 
-    // ── Gain envelope (attack + exponential decay) ──────────
     const gainNode = ctx.createGain();
-    const attackDuration  = 0.001; // 1 ms attack
+    const attackDuration  = 0.001;
     const decayStart      = scheduledTime + attackDuration;
     const decayEnd        = scheduledTime + duration;
 
     gainNode.gain.setValueAtTime(0, scheduledTime);
     gainNode.gain.linearRampToValueAtTime(peakGain, decayStart);
-    // Clamp target to a tiny positive value to avoid Web Audio log-of-zero errors
     gainNode.gain.exponentialRampToValueAtTime(0.0001, decayEnd);
 
-    // ── Graph: osc → gain → destination ────────────────────
     osc.connect(gainNode);
     gainNode.connect(ctx.destination);
 
-    // Schedule start and auto-stop 10 ms after the click ends (cleanup)
     osc.start(scheduledTime);
     osc.stop(decayEnd + 0.010);
 
-    // Disconnect nodes after they are no longer needed to free memory
     osc.onended = () => {
       try { osc.disconnect(); } catch { /* already disconnected */ }
       try { gainNode.disconnect(); } catch { /* already disconnected */ }
@@ -153,30 +134,34 @@ class AudioEngine {
 
   // ── Microphone ────────────────────────────────────────────
 
-  /**
-   * Request microphone access and create a MediaStreamAudioSourceNode.
-   * Subsequent calls are no-ops if the mic is already active.
-   */
   async initMic(): Promise<void> {
-    if (this.micStream) return; // already active
+    if (this.micStream) return;
 
     const ctx = this.getContext();
 
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: false,
-        noiseSuppression: false,
-        autoGainControl: false,
-      },
-    });
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+        },
+      });
 
-    this.micStream    = stream;
-    this.micSourceNode = ctx.createMediaStreamSource(stream);
+      this.micStream    = stream;
+      this.micSourceNode = ctx.createMediaStreamSource(stream);
+    } catch (err: any) {
+      // エラー名を判定して、UI側でキャッチしやすいカスタムエラーを投げる
+      if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+        throw new MicPermissionError('マイクへのアクセスが拒否されました。ブラウザの設定で許可してください。');
+      } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+        throw new MicNotFoundError('マイクが見つかりません。マイクが接続されているか確認してください。');
+      } else {
+        throw new Error(`マイクの初期化に失敗しました: ${err.message || err.name}`);
+      }
+    }
   }
 
-  /**
-   * Stop all microphone tracks and release the source node.
-   */
   async releaseMic(): Promise<void> {
     if (this.micSourceNode) {
       try { this.micSourceNode.disconnect(); } catch { /* ignore */ }
@@ -189,18 +174,12 @@ class AudioEngine {
     }
   }
 
-  /** `true` when the microphone is active and connected. */
   get hasMic(): boolean {
     return this.micStream !== null && this.micSourceNode !== null;
   }
 
   // ── Calibration pulse ─────────────────────────────────────
 
-  /**
-   * Play a sharp 1 kHz calibration pulse at `scheduledTime`.
-   * This is played through the speaker so the microphone can detect it;
-   * the round-trip delay is used to measure system audio latency.
-   */
   playCalibrationPulse(scheduledTime: number): void {
     const ctx = this.getContext();
 
@@ -209,10 +188,10 @@ class AudioEngine {
     osc.frequency.setValueAtTime(1000, scheduledTime);
 
     const gainNode = ctx.createGain();
-    const pulseDuration = 0.005; // 5 ms
+    const pulseDuration = 0.005;
 
     gainNode.gain.setValueAtTime(0, scheduledTime);
-    gainNode.gain.linearRampToValueAtTime(0.8, scheduledTime + 0.0005); // 0.5 ms attack
+    gainNode.gain.linearRampToValueAtTime(0.8, scheduledTime + 0.0005);
     gainNode.gain.exponentialRampToValueAtTime(0.0001, scheduledTime + pulseDuration);
 
     osc.connect(gainNode);

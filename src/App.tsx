@@ -11,8 +11,58 @@ import MasterSelectPage from '@/pages/MasterSelectPage';
 import CalibrationPage from '@/pages/CalibrationPage';
 import RecordsPage from '@/pages/RecordsPage';
 
+// ── マイクエラー発生時に表示する全画面コンポーネント ──────────────────
+function MicErrorFallback({ message }: { message: string }) {
+  return (
+    <div
+      style={{
+        minHeight: '100dvh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#121212',
+        color: '#ffffff',
+        padding: '24px',
+        textAlign: 'center',
+        fontFamily: 'var(--font-display), sans-serif',
+      }}
+    >
+      <div style={{ fontSize: '3rem', marginBottom: '16px' }}>🎙️</div>
+      <h2 style={{ fontSize: '1.2rem', marginBottom: '12px', color: '#ff4d4f', letterSpacing: '0.05em' }}>
+        マイク機能のエラー
+      </h2>
+      <p style={{ fontSize: '0.85rem', color: 'var(--text-dim, #aaaaaa)', maxWidth: '400px', lineHeight: '1.6', marginBottom: '24px' }}>
+        {message}
+      </p>
+      <button
+        onClick={() => window.location.reload()}
+        style={{
+          padding: '10px 24px',
+          background: 'var(--master-color, #00bfff)',
+          color: '#000000',
+          border: 'none',
+          borderRadius: '4px',
+          cursor: 'pointer',
+          fontWeight: 'bold',
+          fontSize: '0.8rem',
+          letterSpacing: '0.05em',
+          boxShadow: '0 4px 12px rgba(0, 191, 255, 0.2)',
+          transition: 'opacity 0.2s',
+        }}
+        onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
+        onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+      >
+        ページを再読み込み
+      </button>
+    </div>
+  );
+}
+
 function AppContent() {
-  const { selectedMasterId, language } = useAppStore();
+  // ストアから micError（エラーメッセージ文字列またはnull）を受け取る
+  // ※型定義でエラーが出る場合は一時的に一括で受け取るかストア側を調整してください
+  const { selectedMasterId, language, micError } = useAppStore() as any;
   const location = useLocation();
 
   // Apply master CSS vars to document root whenever master changes
@@ -37,6 +87,11 @@ function AppContent() {
     if (location.pathname.startsWith('/records')) return 'records';
     return 'trainer';
   };
+
+  // ── マイクエラーがストアに記録されている場合は、メインUIを出さずにロックする ──
+  if (micError) {
+    return <MicErrorFallback message={micError} />;
+  }
 
   return (
     <div

@@ -27,6 +27,7 @@ export interface AppState {
   // ── UI state ─────────────────────────────────────────────────
   helpModalOpen: boolean;
   helpContext: string;
+  micError: string | null; // 追加: マイクに関するエラーメッセージ
 
   // ── Actions ──────────────────────────────────────────────────
   setLanguage: (lang: 'ja' | 'en') => void;
@@ -35,6 +36,7 @@ export interface AppState {
   setCalibration: (c: Partial<CalibrationState>) => void;
   openHelp: (context: string) => void;
   closeHelp: () => void;
+  setMicError: (msg: string | null) => void; // 追加: エラーをセットする関数
 
   // ── Computed ─────────────────────────────────────────────────
   /**
@@ -60,6 +62,7 @@ export const useAppStore = create<AppState>()(
       },
       helpModalOpen: false,
       helpContext: 'trainer',
+      micError: null, // 追加: 初期状態はエラーなし
 
       // ── Actions ──────────────────────────────────────────────
 
@@ -76,6 +79,8 @@ export const useAppStore = create<AppState>()(
         set({ helpModalOpen: true, helpContext: context }),
 
       closeHelp: () => set({ helpModalOpen: false }),
+
+      setMicError: (msg) => set({ micError: msg }), // 追加: エラー更新処理
 
       // ── Computed ─────────────────────────────────────────────
 
@@ -94,6 +99,7 @@ export const useAppStore = create<AppState>()(
         language: state.language,
         selectedMasterId: state.selectedMasterId,
         calibration: state.calibration,
+        // ※micErrorはここに入れないことで、ページ更新時にエラー状態がリセットされるようにしています
       }),
     },
   ),

@@ -131,7 +131,15 @@ export default function TrainerPage() {
         detector.setThreshold(state.micThreshold);
         detector.setOnTransient(handleTransient);
         detector.start();
-      } catch (e) { console.warn('Mic init failed:', e); }
+      } catch (e: any) {
+        console.warn('Mic init failed:', e);
+        // セッションを停止し、エラーをストアに通知してUIをロックする
+        schedulerRef.current?.stop();
+        setPlaying(false);
+        useAppStore.getState().setMicError(
+          e.message || 'マイクまたは検出器の初期化に失敗しました。デバイスの音量や権限を確認してください。'
+        );
+      }
     }
   }, [initAudio, startSession, setPlaying, handleTransient]);
 
@@ -153,7 +161,12 @@ export default function TrainerPage() {
         const { audioEngine } = await import('@/engine/AudioEngine');
         await audioEngine.initMic();
         setMicActive(true);
-      } catch { setMicActive(false); }
+      } catch (error: any) {
+        setMicActive(false);
+        useAppStore.getState().setMicError(
+          error.message || 'マイクの起動に失敗しました。ブラウザの設定を確認してください。'
+        );
+      }
     } else {
       detectorRef.current?.stop();
       setMicActive(false);
